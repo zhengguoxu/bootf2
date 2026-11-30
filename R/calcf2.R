@@ -743,15 +743,15 @@ calcf2 <- function(test, ref, path.in, file.in, path.out, file.out,
         y.tick.max <- ceiling(max(c(p.dt$release, p.dr$release)))
 
         p.tr <- ggplot(p.dt, aes(x = time, y = release)) +
-          geom_hline(yintercept = 85, size = 1.2, color = "gray",
+          geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                      alpha = 0.7, linetype = "dashed") +
-          geom_line(aes(group = unit, color = "T"), alpha = 0.5, size = 0.3)+
+          geom_line(aes(group = unit, color = "T"), alpha = 0.5, linewidth = 0.3)+
           geom_line(data = p.dr, aes(group = unit, color = "R"),
-                    alpha = 0.5, size = 0.3)+
+                    alpha = 0.5, linewidth = 0.3)+
           geom_point(data = p.mt, size = 1.5, aes(color = "T")) +
-          geom_line(data = p.mt, size = 1.1, aes(color = "T")) +
+          geom_line(data = p.mt, linewidth = 1.1, aes(color = "T")) +
           geom_point(data = p.mr, size = 1.5, aes(color = "R")) +
-          geom_line(data = p.mr, size = 1.1, aes(color = "R")) +
+          geom_line(data = p.mr, linewidth = 1.1, aes(color = "R")) +
           theme_bw()+
           theme(legend.title = element_blank(), legend.justification = c(1, 0),
                 legend.position = c(0.98, 0.02)) +
@@ -797,16 +797,16 @@ calcf2 <- function(test, ref, path.in, file.in, path.out, file.out,
         y.tick.max <- ceiling(max(c(p.dt$bp.max, p.dr$bp.max)))
 
         p.tr <- ggplot(p.dt, aes(x = time, y = mean)) +
-          geom_hline(yintercept = 85, size = 1.2, color = "gray",
+          geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                      alpha = 0.7, linetype = "dashed") +
           geom_point(size = 1.5, aes(color = "T")) +
-          geom_line(size = 1.1, aes(color = "T")) +
+          geom_line(linewidth = 1.1, aes(color = "T")) +
           geom_boxplot(aes(ymin = bp.min, lower = qt25, middle = median,
                            upper = qt75, ymax = bp.max, group = time),
                            fill = cols[[2]], color = cols[[2]],
                        alpha = 0.5, stat = "identity", width = 0.7) +
           geom_point(data = p.dr, size = 1.5, aes(color = "R")) +
-          geom_line(data = p.dr, size = 1.1, aes(color = "R")) +
+          geom_line(data = p.dr, linewidth = 1.1, aes(color = "R")) +
           geom_boxplot(aes(ymin = bp.min, lower = qt25, middle = median,
                            upper = qt75, ymax = bp.max, group = time),
                            fill = cols[[1]], color = cols[[1]],
@@ -831,12 +831,12 @@ calcf2 <- function(test, ref, path.in, file.in, path.out, file.out,
       y.tick.max <- ceiling(max(tmp.t$mean, tmp.r$mean))
 
       p.tr <- ggplot(tmp.t, aes(x = time, y = mean)) +
-        geom_hline(yintercept = 85, size = 1.2, color = "gray",
+        geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                    alpha = 0.7, linetype = "dashed") +
         geom_point(size = 1.5, aes(color = "T")) +
-        geom_line(size = 1.1, aes(color = "T")) +
+        geom_line(linewidth = 1.1, aes(color = "T")) +
         geom_point(data = tmp.r, size = 1.5, aes(color = "R")) +
-        geom_line(data = tmp.r, size = 1.1, aes(color = "R")) +
+        geom_line(data = tmp.r, linewidth = 1.1, aes(color = "R")) +
         theme_bw()+
         theme(legend.title = element_blank(), legend.justification = c(1, 0),
               legend.position = c(0.98, 0.02)) +

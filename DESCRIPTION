@@ -22,7 +22,7 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.1.2
 Depends: R (>= 4.0.0)
 Imports: 
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     minpack.lm,
     MASS,
     readxl,

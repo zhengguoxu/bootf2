@@ -544,14 +544,11 @@ calcf2 <- function(test, ref, path.in, file.in, path.out, file.out,
         if (regulation != "FDA") {
           cat("CV criteria not fulfilled; therefore, f2 method cannot",
               "be applied.\n\n")
-          stop(paste0("You should consider alternative methods such as ",
-                      "bootstrap f2.\n\n"))
+          message("You should consider alternative methods such as bootstrap f2.")
         } else {
-          warning(
-            paste0("f2 was calculated while CV criterion is not strictly ",
-                   "fulfilled; you \nmight want to consider an alternative ",
-                   "method such as bootstrap f2.\n\n")
-          )
+          message("f2 was calculated while CV criterion is not strictly ",
+                  "fulfilled; you \nmight want to consider an alternative ",
+                  "method such as bootstrap f2.")
         }
       } else if (isFALSE(cv.rule)) {
         cat("CV has not been checked.\n\n")

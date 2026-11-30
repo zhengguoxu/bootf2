@@ -634,15 +634,15 @@ sim.dp <- function(tp, dp, dp.cv, model = c("Weibull", "first-order"),
       y.tick.max <- ceiling(max(p.dat$release))
 
       p1 <- ggplot(p.dat, aes(x = time)) +
-        geom_hline(yintercept = 85, size = 1.2, color = "gray",
+        geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                    alpha = 0.7, linetype = "dashed") +
-        geom_line(aes(y = release, group = unit), size = 0.3,
+        geom_line(aes(y = release, group = unit), linewidth = 0.3,
                   color = "#A6CEE3") +
         geom_point(data = dp.summary, aes(y = sim.mean), size = 1.5,
                    color = "#1F78B4") +
-        geom_line(data = dp.summary, aes(y = sim.mean), size = 1.1,
+        geom_line(data = dp.summary, aes(y = sim.mean), linewidth = 1.1,
                   color = "#1F78B4") +
-        geom_line(data = dp.summary, aes(y = dp), size = 1.1, alpha = 0.7,
+        geom_line(data = dp.summary, aes(y = dp), linewidth = 1.1, alpha = 0.7,
                   color = "#33A02C") +
         theme_bw() +
         scale_y_continuous(limits = c(0, y.tick.max + 5),
@@ -659,7 +659,7 @@ sim.dp <- function(tp, dp, dp.cv, model = c("Weibull", "first-order"),
       y.tick.max <- ceiling(max(c(dp.summary$sim.qt95, dp.summary$sim.bpmax)))
 
       p1 <- ggplot(dp.summary, aes(x = time)) +
-        geom_hline(yintercept = 85, size = 1.2, color = "gray",
+        geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                    alpha = 0.7, linetype = "dashed") +
         geom_boxplot(aes(ymin = sim.bpmin, lower = sim.qt25,
                          middle = sim.median, upper = sim.qt75,
@@ -667,8 +667,8 @@ sim.dp <- function(tp, dp, dp.cv, model = c("Weibull", "first-order"),
                      fill = "#A6CEE3", color = "#A6CEE3",
                      stat = "identity", width = 0.5, alpha = 0.5) +
         geom_point(aes(y = sim.mean), size = 1.5, color = "#1F78B4") +
-        geom_line(aes(y = sim.mean), size = 1.1, color = "#1F78B4") +
-        geom_line(aes(y = dp), size = 1.1, alpha = 0.7, color = "#33A02C") +
+        geom_line(aes(y = sim.mean), linewidth = 1.1, color = "#1F78B4") +
+        geom_line(aes(y = dp), linewidth = 1.1, alpha = 0.7, color = "#33A02C") +
         theme_bw() +
         scale_y_continuous(limits = c(0, y.tick.max + 5),
                            breaks = seq(0, y.tick.max + 5, 5)) +

@@ -480,12 +480,12 @@ sim.dp.byf2 <- function(tp, dp, target.f2, seed = NULL, min.points = 3L,
     y.tick.max <- ceiling(max(sim.disso$ref, sim.disso$test))
 
     p1 <- ggplot(sim.disso, aes(x = time)) +
-      geom_hline(yintercept = 85, size = 1.2, color = "gray",
+      geom_hline(yintercept = 85, linewidth = 1.2, color = "gray",
                  alpha = 0.7, linetype = "dashed") +
       geom_point(aes(y = ref, color = "R"), size = 1.5) +
-      geom_line(aes(y = ref, color = "R"), size =1.1) +
+      geom_line(aes(y = ref, color = "R"), linewidth =1.1) +
       geom_point(aes(y = test, color = "T"), size = 1.5) +
-      geom_line(aes(y = test, color = "T"),size =1.1) +
+      geom_line(aes(y = test, color = "T"),linewidth =1.1) +
       theme_bw() +
       theme(legend.title = element_blank(), legend.justification = c(1, 0),
             legend.position = c(0.98, 0.02)) +

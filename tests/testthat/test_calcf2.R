@@ -120,15 +120,14 @@ dt1.hv <- sim.dp(tp, model.par = par.t1.hv, seed = 100, plot = FALSE)$sim.disso
 
 
 test_that("test calcf2 with CV not OK", {
-  expect_error(calcf2(dt1.hv, dr1.hv, regulation = "EMA", plot = FALSE,
-                      message = TRUE),
-               paste0("You should consider alternative methods such as ",
-                      "bootstrap f2.\n\n"))
-  expect_warning(calcf2(dt1.hv, dr1.hv, regulation = "FDA", plot = FALSE,
-                        message = TRUE),
-                 paste0("f2 was calculated while CV criterion is not strictly ",
-                        "fulfilled; you \nmight want to consider an alternative ",
-                        "method such as bootstrap f2.\n\n"))
+  expect_message(ema <- calcf2(dt1.hv, dr1.hv, regulation = "EMA", plot = FALSE,
+                               message = TRUE),
+                 "You should consider alternative methods such as bootstrap f2")
+  expect_message(fda <- calcf2(dt1.hv, dr1.hv, regulation = "FDA", plot = FALSE,
+                               message = TRUE),
+                 "f2 was calculated while CV criterion is not strictly fulfilled")
+  expect_equal(ema, calcf2(dt1.hv, dr1.hv, regulation = "EMA", plot = FALSE))
+  expect_equal(fda, calcf2(dt1.hv, dr1.hv, regulation = "FDA", plot = FALSE))
 })
 
 # fast dissolution -------------------------------------------------------------
